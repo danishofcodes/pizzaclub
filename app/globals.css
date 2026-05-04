@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fdf6e2;
+  --foreground: #fdf6e2;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  /* --font-sans: var(--font-geist-sans); */
+  /* --font-mono: var(--font-geist-mono); */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #fdf6e2;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  /* font-family: Arial, Helvetica, sans-serif; */
+}
+
+
+.nav-link {
+  @apply relative text-xl uppercase tracking-widest text-black transition-colors duration-300 hover:text-[#C0392B];
+}
+
+.nav-link::after {
+  content: '';
+  @apply absolute left-0 -bottom-1 w-full h-[2px] bg-[#C0392B] scale-x-0 origin-left transition-transform duration-300;
+}
+
+.nav-link:hover::after {
+  @apply scale-x-100;
+}
+
+@keyframes wave {
+  0% { transform: rotate(0deg); }
+  15% { transform: rotate(15deg); }
+  30% { transform: rotate(-10deg); }
+  45% { transform: rotate(15deg); }
+  60% { transform: rotate(-5deg); }
+  75% { transform: rotate(10deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.wave-hover:hover {
+  animation: wave 0.8s ease-in-out;
+  transform-origin: bottom center;
+}
